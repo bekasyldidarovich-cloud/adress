@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IP Address Tracker</title>
+    <style>
+      :root {
+        --dark-gray: hsl(0, 0%, 17%);
+        --very-dark-gray: hsl(0, 0%, 59%);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Rubik", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top-section {
+        background: url("./images/pattern-bg-desktop.png") no-repeat center
+          center/cover;
+        height: 280px;
+        padding-top: 2rem;
+        text-align: center;
+        position: relative;
+        z-index: 10;
+      }
+
+      h1 {
+        color: white;
+        font-weight: 500;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+      }
+
+      .search-container {
+        display: flex;
+        max-width: 550px;
+        margin: 0 auto;
+        width: 90%;
+      }
+
+      .search-container input {
+        flex: 1;
+        padding: 18px 24px;
+        border-radius: 15px 0 0 15px;
+        border: none;
+        font-size: 18px;
+        outline: none;
+        cursor: pointer;
+      }
+
+      .black-btn {
+        background-color: black;
+        width: 58px;
+        border: none;
+        border-radius: 0 15px 15px 0;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .black-btn:hover {
+        background-color: #3f3f3f;
+      }
+
+      .data-card {
+        background: white;
+        position: absolute;
+        bottom: -80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        max-width: 1110px;
+        display: flex;
+        justify-content: space-between;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        text-align: left;
+      }
+
+      .data-item {
+        flex: 1;
+        padding: 0 20px;
+      }
+
+      .divider {
+        width: 1px;
+        background-color: #e6e6e6;
+        height: 75px;
+        align-self: center;
+      }
+
+      .title {
+        display: block;
+        color: var(--very-dark-gray);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+
+      .content {
+        display: block;
+        color: var(--dark-gray);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      #map-placeholder {
+        flex-grow: 1;
+        background-color: #ddd;
+        background-image: url("");
+        background-size: cover;
+        background-position: center;
+      }
+
+      @media (max-width: 850px) {
+        .data-card {
+          flex-direction: column;
+          bottom: -150px;
+          text-align: center;
+          padding: 25px;
+          gap: 20px;
+        }
+        .divider {
+          display: none;
+        }
+        .top-section {
+          height: 320px;
+        }
+        .content {
+          font-size: 20px;
+        }
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="top-section">
+      <h1>IP Address Tracker</h1>
+      <div class="search-container">
+        <input type="text" placeholder="Search for any IP address or domain" />
+        <button class="black-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="14">
+            <path fill="none" stroke="#FFF" stroke-width="3" d="M2 1l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="data-card">
+        <div class="data-item">
+          <span class="title">IP ADDRESS</span>
+          <span class="ip">192.212.174.101</span>
+        </div>
+        <div class="divider"></div>
+        <div class="data-item">
+          <span class="title">LOCATION</span>
+          <span class="loc">Brooklyn, NY<br />10001</span>
+        </div>
+        <div class="divider"></div>
+        <div class="data-item">
+          <span class="title">TIMEZONE</span>
+          <span class="timezone">UTC -05:00</span>
+        </div>
+        <div class="divider"></div>
+        <div class="data-item">
+          <span class="title">ISP</span>
+          <span class="isp">SpaceX<br />Starlink</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-placeholder"></div>
+    <script>
+      let input = document.querySelector("input");
+      let btn = document.querySelector(".black-btn");
+      let ip = document.querySelector(".ip");
+      let loc = document.querySelector(".loc");
+      let timezone = document.querySelector(".timezone");
+      let isp = document.querySelector(".isp");
+
+      btn.addEventListener("click", async function add() {
+        let promise = await fetch(`./data.json`);
+        let data = await promise.json();
+        let inp = input.value.toLowerCase().trim();
+        console.log(data);
+        for (let i = 0; i < data.length; i++) {
+          let name = data[i].name.toLowerCase().trim();
+
+          if (name.includes(inp)) {
+            ip.textContent = data[i].ip;
+            loc.textContent = data[i].location;
+            timezone.textContent = data[i].timezone;
+            isp.textContent = data[i].isp;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
